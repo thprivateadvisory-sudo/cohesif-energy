@@ -1,7 +1,6 @@
+# Cohesif Energy — tous les moteurs (Google, Bing, Apple/Safari, DuckDuckGo, Qwant, Ecosia…)
+# Les pages légales restent explorables : elles portent une balise noindex que les robots doivent pouvoir lire.
 User-agent: *
 Allow: /
-Disallow: /mentions-legales.html
-Disallow: /politique-confidentialite.html
-Disallow: /cookies.html
 
 Sitemap: https://cohesifenergy.fr/sitemap.xml
