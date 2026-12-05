@@ -122,8 +122,46 @@ def icon(name, size=18, sw=2):
             f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg>')
 
 
+def fit_title(*candidates, limit=65):
+    """Premier titre qui tient dans la limite affichée par Google (≈ 60-65 caractères)."""
+    for t in candidates:
+        if len(t) <= limit:
+            return t
+    return candidates[-1]
+
+
+def fit_desc(text, limit=158):
+    """Coupe la meta description à la dernière phrase complète qui tient dans ~160 caractères."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind(" : "))
+    if end > 90:
+        return cut[:end + 1].rstrip(" :")
+    return cut[:cut.rfind(" ")].rstrip(",;:") + "…"
+
+
+def build_desc(*phrases, limit=158):
+    """Assemble la description phrase par phrase tant qu'elle tient (les premières sont prioritaires)."""
+    out = ""
+    for ph in phrases:
+        ph = ph.strip().rstrip(".") + "."
+        cand = f"{out} {ph}".strip()
+        if len(cand) <= limit or not out:
+            out = cand
+    return out
+
+
+def og_image(image):
+    """Image de partage : JPG (lu par WhatsApp, Facebook, LinkedIn, iMessage) plutôt que WebP quand il existe."""
+    jpg = Path(image).parent / "stripe" / (Path(image).stem + ".jpg")
+    return jpg.as_posix() if (ROOT / jpg).exists() else image
+
+
 def head(title, desc, path, image, jsonld, og_type="website", extra_meta=""):
     url = f"{SITE}/{path}"
+    desc = fit_desc(desc)
+    image = og_image(image)
     blocks = "\n".join(
         f'  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     return f"""<!DOCTYPE html>
@@ -332,10 +370,10 @@ def build_boutique():
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": "Boutique", "item": f"{SITE}/boutique.html"}]}
-    title = f"Boutique Cohesif Energy — Borne de recharge dès {eur(min_ac)}, batteries, solaire"
-    desc = (f"Boutique en ligne Cohesif Energy : borne de recharge dès {eur(min_ac)} TTC (7 et 22 kW), bornes rapides DC jusqu'à 240 kW, "
-            f"batterie lithium LiFePO4 dès {eur(min_bat)} TTC, panneaux solaires et stockage. Livraison offerte partout en France, pose IRVE en option, paiement sécurisé.")
-    out = head(title, desc, "boutique.html", "img/boutique/gamme.webp", [itemlist, crumbs, faq_ld(FAQ_BOUTIQUE)])
+    title = f"Boutique Cohesif Energy — Borne de recharge dès {eur(min_ac)}"
+    desc = (f"Borne de recharge dès {eur(min_ac)} TTC, bornes rapides DC, batterie LiFePO4 dès {eur(min_bat)} TTC, solaire et stockage. "
+            f"Livraison offerte en France, pose IRVE en option.")
+    out = head(title, desc, "boutique.html", "og-cohesif-energy.jpg", [itemlist, crumbs, faq_ld(FAQ_BOUTIQUE)])
     out += f"""
 <section class="shop-hero">
   <div class="container shop-hero-grid">
@@ -691,16 +729,20 @@ def build_product(p):
     faq = product_faq(p)
     if vendu:
         price_txt = f"dès {eur(prix_min(p))} {tax}"
-        title = f"{p['nom']} — {price_txt}, achat en ligne | Cohesif Energy"
-        desc = f"{p['nom']} {price_txt}. {p['accroche']} {p['livraison']}. {p['garantie']}. Paiement sécurisé."
+        title = fit_title(f"{p['nom']} — {price_txt}, achat en ligne | Cohesif Energy",
+                          f"{p['nom']} — {price_txt} | Cohesif Energy",
+                          f"{p['nom']} — {price_txt}")
+        desc = build_desc(f"{p['nom']} {price_txt}", p['livraison'], p['accroche'], p['garantie'], "Paiement sécurisé")
         prix_og = ttc(p, prix_min(p))
         meta = (f'\n  <meta property="product:price:amount" content="{prix_og:.2f}" />'
                 f'\n  <meta property="product:price:currency" content="EUR" />'
                 f'\n  <meta property="product:availability" content="in stock" />'
                 f'\n  <meta property="product:condition" content="new" />')
     else:
-        title = f"{p['nom']} — prix et fiche technique | Cohesif Energy"
-        desc = f"{p['accroche']} {p['livraison']}. {p['garantie']}. Votre prix sous 48 h."
+        title = fit_title(f"{p['nom']} — prix et fiche technique | Cohesif Energy",
+                          f"{p['nom']} — prix, fiche technique",
+                          f"{p['nom']} | Cohesif Energy", p["nom"])
+        desc = build_desc(f"{p['nom']}", p['accroche'], p['livraison'], "Votre prix sous 48 h", p['garantie'])
         meta = ""
     out = head(title, desc, f"{p['slug']}.html", p["image"], [product_ld, crumbs, faq_ld(faq)], "product", meta)
 
@@ -783,7 +825,7 @@ def build_product(p):
 
     out += f"""
 <nav class="breadcrumb container" aria-label="Fil d'Ariane">
-  <a href="./index.html">Accueil</a><span>/</span><a href="./boutique.html">Boutique</a><span>/</span><span aria-current="page">{e(p['nom'])}</span>
+  <a href="./">Accueil</a><span>/</span><a href="./boutique.html">Boutique</a><span>/</span><span aria-current="page">{e(p['nom'])}</span>
 </nav>
 
 <section class="pdp" data-product data-vendu="{'1' if vendu else '0'}" data-tax="{tax}" data-tva="{TVA}" data-commande="{COMMANDE}">
