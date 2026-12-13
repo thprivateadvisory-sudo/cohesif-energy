@@ -25,7 +25,7 @@
     {
       id: 'aides_solaires',
       question: 'Aides solaires',
-      answer: 'La prime à l\'autoconsommation a été supprimée le 5 juin 2026. Aujourd\'hui les aides disponibles sont MaPrimeRénov\' et les CEE selon votre profil. Demandez votre devis gratuit, on calcule tout pour vous ! 🌞',
+      answer: 'La prime à l\'autoconsommation a été supprimée le 5 juin 2026. Aujourd\'hui, pour le solaire : TVA 5,5 % (≤ 9 kWc, sous conditions) et revente du surplus via EDF OA. Demandez votre devis gratuit, on calcule tout pour vous ! 🌞',
       suggestions: ['Prix panneaux solaires', 'Tarif rachat EDF', 'Devis gratuit']
     },
     {
@@ -43,13 +43,13 @@
     {
       id: 'bornes',
       question: 'Bornes de recharge',
-      answer: 'Nous installons des bornes de recharge pour particuliers, copropriétés et entreprises. Bornes 7 kW à 22 kW selon vos besoins. Des aides ADVENIR et crédits d\'impôt sont disponibles selon votre situation. 🔌',
+      answer: 'Nous installons des bornes de recharge pour particuliers, copropriétés et entreprises. Bornes 7 kW à 22 kW selon vos besoins. Des aides ADVENIR (copropriétés) et la TVA 5,5 % (logement) sont disponibles selon votre situation. 🔌',
       suggestions: ['Borne particulier', 'Borne copropriété', 'Borne entreprise']
     },
     {
       id: 'borne_particulier',
       question: 'Borne particulier',
-      answer: 'Pour une borne en résidence principale ou secondaire, vous bénéficiez d\'un crédit d\'impôt jusqu\'à 500 € (75% du coût). Installation rapide et certifiée par nos techniciens. 🏠',
+      answer: 'Pour une borne à domicile, vous bénéficiez de la TVA réduite à 5,5 % sur le matériel et la pose (le crédit d\'impôt de 500 € a pris fin le 1er janvier 2026). Installation rapide et certifiée par nos techniciens. 🏠',
       suggestions: ['Bornes de recharge', 'Devis gratuit', 'Délai installation']
     },
     {
@@ -61,7 +61,7 @@
     {
       id: 'borne_entreprise',
       question: 'Borne entreprise',
-      answer: 'Pour les entreprises, nous installons des bornes pour flottes et parkings. Avantages fiscaux, déductions charges, amortissement accéléré. Étude personnalisée gratuite avec chiffrage complet. 🏭',
+      answer: 'Pour les entreprises, nous installons des bornes pour flottes et parkings. Prime ADVENIR selon le type de site, TVA récupérable, charges déductibles. Étude personnalisée gratuite avec chiffrage complet. 🏭',
       suggestions: ['Bornes de recharge', 'Devis gratuit', 'Contact']
     },
     {
@@ -79,7 +79,7 @@
     {
       id: 'aides',
       question: 'Aides disponibles',
-      answer: 'Selon votre projet : MaPrimeRénov\', CEE Coup de Pouce, crédit d\'impôt borne de recharge, programme ADVENIR. Nous optimisons toutes les aides pour maximiser votre économie. Notre équipe gère les dossiers pour vous ! 💰',
+      answer: 'Selon votre projet : MaPrimeRénov\', CEE Coup de Pouce, TVA 5,5 %, programme ADVENIR. Nous optimisons toutes les aides pour maximiser votre économie. Notre équipe gère les dossiers pour vous ! 💰',
       suggestions: ['MaPrimeRénov\'', 'Aides solaires', 'Bornes de recharge']
     },
     {
@@ -115,7 +115,7 @@
     {
       id: 'groupe',
       question: 'Groupe Cohesif',
-      answer: 'Le Groupe Cohesif est un groupe français multi-métiers avec 8 pôles : Cohesif Energy (solaire, bornes, PAC), Cohesif BTP (rénovation), Cohesif Auto, Cohesif Commerce, Cohesif Sport, Cohesif Agro, Cohesif Négoce et Cohesif Access. Un interlocuteur unique pour tous vos projets ! 🏗️',
+      answer: 'Le Groupe Cohesif est un groupe français multi-métiers avec 10 pôles : Cohesif Energy (solaire, bornes, PAC), Cohesif BTP (rénovation), Cohesif Auto, Cohesif Commerce, Cohesif Sport, Cohesif Agro, Cohesif Négoce, Cohesif Access, Cohesif Net et Cohesif Leasing. Un interlocuteur unique pour tous vos projets ! 🏗️',
       suggestions: ['Panneaux solaires', 'Bornes de recharge', 'Contact']
     },
   ];
