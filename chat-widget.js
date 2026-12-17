@@ -689,7 +689,7 @@
         'Heure : '     + new Date().toLocaleString('fr-FR') + '\n' +
         'Agent disponible : ' + (isAgentAvailable() ? 'OUI (heures ouvrables)' : 'NON — hors horaires')
       );
-      fetch('https://formspree.io/f/mbdeypzl', {
+      fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
         method: 'POST', body: fd, headers: { 'Accept': 'application/json' }
       });
     }
