@@ -198,6 +198,7 @@ def head(title, desc, path, image, jsonld, og_type="website", extra_meta=""):
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 {blocks}
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 
@@ -326,8 +327,8 @@ FAQ_BOUTIQUE = [
      "La borne doit être retournée non installée, dans son emballage d'origine."),
     ("Pouvez-vous installer les panneaux, l'onduleur et la batterie ?",
      "Oui. Vous pouvez acheter le matériel seul pour votre installateur, ou confier le projet complet à nos équipes <strong>certifiées RGE QualiPV</strong> : "
-     "étude, dimensionnement, pose, déclarations et mise en service. La pose par un installateur RGE est aussi la condition pour bénéficier de la prime à l'autoconsommation "
-     "et du tarif de rachat du surplus. <a href=\"./panneaux-solaires.html\">En savoir plus sur nos installations solaires</a>."),
+     "étude, dimensionnement, pose, déclarations et mise en service. La pose par un installateur RGE est aussi la condition pour bénéficier de la TVA 5,5 % "
+     "et du contrat de rachat du surplus EDF OA. <a href=\"./panneaux-solaires.html\">En savoir plus sur nos installations solaires</a>."),
     ("Les batteries et l'onduleur sont-ils compatibles entre eux ?",
      "Oui : les batteries de stockage 51,2 V et les onduleurs hybrides de la boutique fonctionnent sur un bus <strong>48 V</strong> et viennent du même fabricant. "
      "Pour ajouter une batterie à une installation existante, envoyez-nous la référence de votre onduleur : nous vérifions la compatibilité gratuitement."),
@@ -483,7 +484,7 @@ def build_boutique():
     <div class="pro-band">
       <div>
         <h3>Une installation complète, dimensionnée pour vous ?</h3>
-        <p>Nous calculons la puissance, la capacité de batterie et la rentabilité à partir de vos factures. Pose par nos installateurs RGE QualiPV, éligible à la prime à l'autoconsommation.</p>
+        <p>Nous calculons la puissance, la capacité de batterie et la rentabilité à partir de vos factures. Pose par nos installateurs RGE QualiPV, éligible à la TVA 5,5 % (≤ 9 kWc).</p>
       </div>
       <div class="pro-band-ctas">
         <a href="./contact-devis.html?projet=Panneaux%20solaires" class="btn btn-primary btn-arrow">Étude solaire gratuite {icon('arrow', 14, 2.5)}</a>
