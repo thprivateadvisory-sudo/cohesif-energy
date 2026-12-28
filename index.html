@@ -662,7 +662,7 @@
   <div class="container">
     <div class="stats stats-4">
       <div class="stat-item">
-        <div class="stat-value">8</div>
+        <div class="stat-value">10</div>
         <div class="stat-label">pôles métiers intégrés au Groupe Cohesif</div>
       </div>
       <div class="stat-item">
@@ -1109,11 +1109,14 @@
     });
   }
 
-  // Afficher le bouton flottant après 5 secondes
-  setTimeout(function() {
+  // Afficher le bouton flottant une fois le premier écran passé (il masquait les boutons d'accueil)
+  (function() {
     var t = document.getElementById('leasing-trigger');
-    if (t) t.classList.add('show');
-  }, 5000);
+    if (!t) return;
+    function check() { t.classList.toggle('show', window.scrollY > window.innerHeight * 0.8); }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  })();
 
   // Fermer avec Echap
   document.addEventListener('keydown', function(e) {

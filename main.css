@@ -654,6 +654,8 @@ strong, b { color: var(--ink-800); font-weight: 600; }
   .footer-grid { grid-template-columns: 1.2fr repeat(4, 1fr); gap: 32px; }
 }
 .footer-brand .logo { color: white; }
+.footer-brand .logo img { filter: brightness(0) invert(1); }
+@media (max-width: 480px) { .btn { max-width: 100%; white-space: normal; } }
 .footer-brand p { font-size: 14.5px; color: var(--ink-400); margin: 16px 0; max-width: 300px; }
 .footer-contact { font-size: 14px; }
 .footer-contact a { color: var(--ink-300); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
